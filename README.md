@@ -7,13 +7,13 @@ How did tourist arrivals to Sri Lanka change from 2024 to 2025, which countries 
 Monthly tourist arrivals by country of residence for January–December 2024 and January–December 2025, published by the [Sri Lanka Tourism Development Authority (SLTDA)](https://www.sltda.gov.lk/). The two yearly Excel files were combined into one table of 4,656 rows (year, month, country, arrivals).
 
 ## Tools
-Microsoft Excel (Excel Table, SUMIFS, growth and share formulas, charts), Power BI (interactive dashboard), Python/Pandas (combining the two files)
+Microsoft Excel (Excel Table, SUMIFS, growth and share formulas, charts), Power BI (interactive dashboard, DAX measures, what-if parameter), Python/Pandas (combining the two files)
 
 ## Project Files
 | File | What it contains |
 |---|---|
 | `excel/sri_lanka_tourist_arrivals.xlsx` | Monthly comparison and top-15 markets, built with SUMIFS formulas, with charts |
-| `dashboard/sri_lanka_tourism_dashboard.pbix` | Power BI dashboard |
+| `dashboard/sri_lanka_tourism_dashboard.pbix` | Power BI dashboard with a what-if arrivals growth slider |
 | `data/sri_lanka_tourist_arrivals_2024_2025.csv` | Cleaned, combined data (one row per country per month) |
 | `make_charts.py` | Draws the README charts |
 
@@ -24,6 +24,16 @@ Microsoft Excel (Excel Table, SUMIFS, growth and share formulas, charts), Power 
 
 ## Power BI Dashboard
 ![Power BI dashboard](images/powerbi_dashboard.png)
+
+- **KPI cards:** arrivals in 2024, arrivals in 2025 and growth %, built with DAX measures (`CALCULATE`, `DIVIDE`).
+- **Charts:** monthly arrivals for both years, and the top 10 countries in 2025.
+- **What-if slider:** choose a growth % and the Expected Arrivals card shows what next year would look like. For example, 10% growth on 2025 gives about 2.60 million tourists.
+
+```
+Expected Arrivals = [Arrivals 2025] * (1 + [growth % chosen on the slider] / 100)
+```
+
+The slider is a simple "what if" calculation, not a forecast. Two years of data is too short to train and test a forecasting model.
 
 ## Key Findings
 1. **Sri Lanka welcomed 2,362,521 tourists in 2025, up 15.1% from 2,053,465 in 2024.**
