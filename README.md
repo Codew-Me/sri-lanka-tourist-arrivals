@@ -23,7 +23,7 @@ Microsoft Excel (Excel Table, SUMIFS, growth and share formulas, charts), Power 
 - Standardised country names that were spelled differently in the two years (for example "Viet Nam" and "Vietnam", "Kosovar" and "Kosovo").
 
 ## Power BI Dashboard
-![Power BI dashboard](images/powerbi_dashboard_v2.png)
+![Power BI dashboard](images/powerbi_dashboard.png)
 
 - **KPI cards:** arrivals in 2024, arrivals in 2025 and growth %, built with DAX measures (`CALCULATE`, `DIVIDE`).
 - **Charts:** monthly arrivals for both years, and the top 10 countries in 2025.
